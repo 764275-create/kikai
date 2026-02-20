@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実習サバイバルガイド - 函館工業高校電子機械科</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap');
+        
+        :root {
+            --safety-yellow: #facc15;
+            --danger-red: #ef4444;
+            --neon-blue: #22d3ee;
+            --pop-pink: #f472b6;
+            --dark-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: var(--dark-bg);
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        .highlight-card {
+            border-left: 8px solid;
+            background: #1e293b;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        .tab-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            background-color: var(--safety-yellow);
+            color: #000;
+            border-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 0px #854d0e;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: #000;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+            color: var(--safety-yellow);
+            font-weight: 900;
+        }
+
+        .guard-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(0,0,0,0.2);
+            position: absolute;
+            right: 10px;
+            bottom: 0;
+        }
+
+        /* ハインリッヒのピラミッド装飾 */
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .pyramid-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .level-1 { width: 30%; height: 30px; background-color: var(--danger-red); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); font-size: 10px; padding-top: 10px; }
+        .level-29 { width: 60%; height: 40px; background-color: #f97316; font-size: 11px; }
+        .level-300 { width: 90%; height: 60px; background-color: var(--safety-yellow); color: #000; font-size: 12px; border-radius: 0 0 8px 8px; }
+
+        .animate-in {
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Hero Banner -->
+    <header class="relative overflow-hidden bg-zinc-950 py-12 border-b-4 border-yellow-400">
+        <div class="max-w-6xl mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block bg-cyan-600 text-white px-4 py-1 font-black text-sm mb-2 skew-x-[-10deg]">
+                函館工業高校 電子機械科
+            </div>
+            <div class="block bg-red-600 text-white px-4 py-1 font-black text-xs mb-4 mx-auto w-max skew-x-[-10deg]">
+                SAFETY FIRST ALWAYS
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4 leading-tight">
+                <span class="text-yellow-400">安全</span>はすべてに<span class="text-cyan-400">優先</span>する。
+            </h1>
+            <p class="text-zinc-400 text-lg max-w-3xl mx-auto font-bold px-4 leading-relaxed">
+                先生の教えをしっかり聞き、手順を遵守すること。<br>
+                しかし、現場の状況は刻一刻と変わる。<br>
+                教えを鵜呑みにしすぎず、違和感があれば<br class="hidden md:block">
+                「最後は自分で判断」し、手を止める勇気を持て。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 mt-12 space-y-16">
+
+        <!-- 1. MY BODY GUARD 7 -->
+        <section id="body-guard" class="bg-yellow-400 text-black rounded-3xl p-8 shadow-[12px_12px_0px_#000]">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <div>
+                    <h2 class="text-4xl font-black italic">MY BODY GUARD 7</h2>
+                    <p class="font-black opacity-80 uppercase tracking-widest text-sm">怪我をしないための絶対的優先順位</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">01. 袖口・裾・ボタンの「緩み」なし。服装の乱れは死角を生む。</p>
+                    <span class="guard-number">01</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">02. 回転体付近で「軍手」は絶対禁止。繊維一本が命取り。</p>
+                    <span class="guard-number">02</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">03. 「保護メガネ」は常に装着。飛んでくる切り粉に情けはない。</p>
+                    <span class="guard-number">03</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">04. 濡れた手で「電気・電源」に触れない。抵抗ゼロの感電は致命傷。</p>
+                    <span class="guard-number">04</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">05. 鋭利な「バリ」は絶対に素手で触らない。必ずハケや工具を使え。</p>
+                    <span class="guard-number">05</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">06. 「一瞬だから」という油断を捨てる。事故はその一瞬に起きる。</p>
+                    <span class="guard-number">06</span>
+                </div>
+                <div class="relative bg-black/5 p-6 rounded-2xl border-2 border-black/10 min-h-[120px]">
+                    <p class="font-black text-sm relative z-10">07. 異常を感じたら即「非常停止」。迷う時間は命の浪費。</p>
+                    <span class="guard-number">07</span>
+                </div>
+                <div class="relative bg-zinc-900 text-yellow-400 p-6 rounded-2xl border-2 border-black min-h-[120px]">
+                    <p class="font-black text-sm relative z-10 leading-tight">Last Rule.<br>安全はすべてに優先する。迷わず止まれ。</p>
+                    <span class="guard-number text-yellow-900/30">!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 実習別セクション -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <div class="section-title text-xl tracking-tighter">PRACTICAL SAFETY GUIDE</div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 no-scrollbar overflow-x-auto p-2">
+                <button class="tab-btn active px-8 py-3 rounded-full font-black text-sm shadow-sm" onclick="switchTab('lathe', this)">旋盤</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('rotary', this)">回転体</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('sheet', this)">板金</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('electric', this)">電気</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('welding', this)">溶接</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('hand', this)">手仕上げ</button>
+                <button class="tab-btn px-8 py-3 rounded-full font-black text-sm shadow-sm bg-slate-800" onclick="switchTab('solder', this)">はんだ</button>
+            </div>
+
+            <div id="contentDisplay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div id="mainContentArea" class="lg:col-span-8 animate-in">
+                    <!-- Loaded via JS -->
+                </div>
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-zinc-900 border-t-4 border-cyan-400 p-6 rounded-2xl shadow-xl">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="bg-cyan-400 text-black px-2 py-0.5 rounded font-black text-xs">KYT Challenge</span>
+                            <h3 class="font-black text-cyan-400">現場の違和感に気づけ</h3>
+                        </div>
+                        <div id="kytContent" class="space-y-4">
+                            <!-- Loaded via JS -->
+                        </div>
+                    </div>
+
+                    <!-- ハインリッヒの法則 (ピラミッド状) -->
+                    <div class="bg-slate-800/80 p-6 rounded-2xl border border-white/5">
+                        <h4 class="text-sm font-black text-white mb-2 italic flex items-center gap-2">
+                            <span class="text-yellow-400">▲</span> ハインリッヒの法則
+                        </h4>
+                        <div class="pyramid-container my-6">
+                            <div class="pyramid-level level-1">1</div>
+                            <div class="pyramid-level level-29">29</div>
+                            <div class="pyramid-level level-300">300</div>
+                        </div>
+                        <p class="text-[11px] text-zinc-300 leading-relaxed font-bold bg-black/30 p-3 rounded-lg">
+                            1件の重大事故の陰には29件の軽傷、その下には<span class="text-yellow-400">300件の「ヒヤリハット」</span>がある。小さな「ハッ」とした瞬間を放置するな。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Statistics Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-slate-900/50 p-8 rounded-3xl border border-white/5">
+            <div class="space-y-6">
+                <h3 class="text-2xl font-black border-l-4 border-pink-500 pl-4">機械は「忖度」しない</h3>
+                <p class="text-sm text-zinc-400">挟まれ・巻き込まれの事故は、発生すると100%重大な結果を招きます。数値以上に、その「一例」が君の人生を変えてしまうことを忘れないでください。</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-zinc-950 p-4 rounded-xl border border-white/5">
+                        <div class="text-pink-500 text-3xl font-black">42%</div>
+                        <div class="text-[10px] text-zinc-500 font-bold uppercase">挟まれ・巻き込まれ</div>
+                    </div>
+                    <div class="bg-zinc-950 p-4 rounded-xl border border-white/5">
+                        <div class="text-yellow-400 text-3xl font-black">18%</div>
+                        <div class="text-[10px] text-zinc-500 font-bold uppercase">飛来・落下物</div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-64 flex items-center justify-center">
+                <canvas id="accidentChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const safetyData = {
+            lathe: {
+                title: "旋盤実習",
+                theme: "#facc15",
+                case: "【実際にあった事故】袖口のボタンを外したまま作業。回転するワークに袖が巻き込まれ、腕を螺旋状に骨折。さらに、隣の生徒も飛んできた切り粉が目に入り救急搬送された。",
+                hazards: ["回転体への腕・衣類の巻き込まれ", "切り粉（チップ）による裂傷・眼負傷", "チャックハンドルの飛散（直撃死の危険）"],
+                bodyRules: ["先生の指示通りの回転数か自分でも指差し確認", "軍手禁止。回転体への恐怖心を忘れない", "ハンドルは使用後、考えるより先に抜く癖をつける"],
+                kytScene: "旋盤のチャック掃除中。チャックハンドルを挿したまま、素手で切り粉を払おうとしている。何がヤバい？",
+                kytAns: "電源が入った瞬間、ハンドルが弾丸化します。素手は切り粉で即、切ります。必ずハンドルを抜き、ハケを使いましょう。"
+            },
+            rotary: {
+                title: "回転体一般",
+                theme: "#22d3ee",
+                case: "【実際にあった事故】ボール盤実習中、軍手がドリルに絡まり指を骨折。髪の毛がプーリに引き込まれ、頭皮を損傷する重傷を負った例もある。",
+                hazards: ["ベルト・プーリ・ギヤへの引き込み", "食いつきによるワークの高速回転", "遠心力による部品の脱落飛散"],
+                bodyRules: ["服装の乱れは自分では気づきにくい。互いに確認し合う", "回転部のカバー欠損を日常的に疑う", "異音がしたら迷わず停止。安全を優先する"],
+                kytScene: "小型ボール盤で薄い板を加工中。板が動きそうなので、左手で強く押さえている。このまま貫通させると？",
+                kytAns: "ドリルが板を噛んだ瞬間、板が凄まじい速度で回転し、手を直撃・切断します。必ず万力等で固定しましょう。"
+            },
+            sheet: {
+                title: "板金加工",
+                theme: "#fb923c",
+                case: "【実際にあった事故】シャーリングのガードの隙間に指を入れ、板と一緒に切断。バリのある板を素手で掴み、深く裂傷を負った。",
+                hazards: ["シャーリングによる指詰め", "鋭利なバリによる深い切り傷", "素材の跳ね返りによる顔面負傷"],
+                bodyRules: ["【鉄則】鋭利なバリは絶対に素手で触らない", "刃物部分に指を1mmも近づけない。ガイドを使う", "足踏みスイッチから足を離した状態で材料を触る"],
+                kytScene: "シャーリングで切断中。材料がズレそうなので、ガードの内側に指をかけて修正しようとしている。何が危ない？",
+                kytAns: "足踏みスイッチを誤って踏んだ瞬間、指も切断されます。修正は必ず電源または足から足を離して行いましょう。"
+            },
+            electric: {
+                title: "電気実習",
+                theme: "#c084fc",
+                case: "【実際にあった事故】通電中の配線ミスを修正しようとして感電。体が硬直し離れられなくなった。一歩間違えば心停止だった。",
+                hazards: ["感電による死亡・重度の火傷", "ショートによる爆発・失明", "コンデンサの残留電荷による電撃"],
+                bodyRules: ["最後は自分のテスターで無電圧を確認する", "濡れた手は厳禁。汗をかいていたら拭いてから作業", "電源投入合図は、周囲全員と目が合ってから行う"],
+                kytScene: "電圧測定中。プローブ（針）の金属部分に指を添えて安定させようとしている。このまま測定すると？",
+                kytAns: "高電圧の場合、指を通して感電します。プローブは必ず絶縁部分（持ち手）だけを握って操作してください。"
+            },
+            welding: {
+                title: "溶接実習",
+                theme: "#f87171",
+                case: "【実際にあった事故】「一瞬だから」と遮光面をかぶらずアークを確認。数時間後に激痛で目が開けられなくなり、救急搬送された。",
+                hazards: ["アーク光による強烈な眼の炎症", "高温スパッタによる火傷と火災", "有害な溶接ヒュームによる呼吸器障害"],
+                bodyRules: ["遮光面を使い、周囲に「アーク！」と叫んで注意を促す", "皮膚の露出は絶対NG。溶接は「光る火傷」である", "換気扇の稼働を自分の目と音で必ずチェック"],
+                kytScene: "溶接が終わったばかりの母材を、素手で持ち上げて確認しようとしている。何がヤバい？",
+                kytAns: "見た目が黒くても、温度は数百℃あります。瞬時に重度の火傷を負います。必ずプライヤー等の工具を使いましょう。"
+            },
+            hand: {
+                title: "手仕上げ",
+                theme: "#4ade80",
+                case: "【実際にあった事故】ヤスリの中子が突き出た状態で使用。柄が抜けた拍子にヤスリが手に突き刺さり、神経を損傷した。",
+                hazards: ["ヤスリの柄の脱落による貫通傷", "万力（バイス）による指の挟まれ", "切り粉の目への侵入"],
+                bodyRules: ["道具の不備を先生に任せない。自分で点検して直す", "切り粉は素手で触らない、口で吹かない。ハケを使う", "作業者の可動域に入らない。自分の安全圏を意識する"],
+                kytScene: "部品をヤスリで削っている。削りカスが邪魔になったので、左手でサッと払おうとした。何が危ない？",
+                kytAns: "削りカスは非常に鋭利です。サッと払うだけで深く手を切ります。掃除は必ずブラシ（ハケ）を使いましょう。"
+            },
+            solder: {
+                title: "はんだ付け",
+                theme: "#38bdf8",
+                case: "【実際にあった事故】はんだごてをこて台に戻さず机に放置。他の生徒が知らずに手をつき、手のひらに大きな火傷を負った。",
+                hazards: ["こて先（300℃以上）による火傷", "はんだ飛散による眼球火傷", "鉛成分の口からの摂取"],
+                bodyRules: ["こてを持っていない時は「100%」こて台へ戻す", "煙を吸い込まない位置に自分の頭を置く", "作業後は石鹸で手を洗い、有害物質を持ち出さない"],
+                kytScene: "はんだごてのこて先が汚れたので、こてを空中で振ってはんだを落とそうとしている。周りにはクラスメイトがいる。どうなる？",
+                kytAns: "溶けた熱いはんだが飛び散り、自分や他人の目や皮膚を直撃します。クリーナーで静かに拭き取りましょう。"
+            }
+        };
+
+        function switchTab(key, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('bg-slate-800');
+            });
+            btn.classList.add('active');
+            btn.classList.remove('bg-slate-800');
+
+            const d = safetyData[key];
+            const main = document.getElementById('mainContentArea');
+            main.innerHTML = `
+                <div class="highlight-card p-8 rounded-3xl animate-in" style="border-left-color: ${d.theme}">
+                    <div class="flex justify-between items-start mb-6">
+                        <h2 class="text-4xl font-black">${d.title}</h2>
+                        <span class="bg-red-600 text-white text-[10px] px-2 py-1 font-black rounded uppercase italic">Safety Priority</span>
+                    </div>
+
+                    <div class="bg-black/40 p-5 rounded-2xl mb-8 border border-white/5">
+                        <p class="text-xs font-black text-pink-500 mb-2 uppercase tracking-widest">🚨 ACTUAL ACCIDENT CASE</p>
+                        <p class="text-sm leading-relaxed text-zinc-300 italic">${d.case}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-sm font-black text-zinc-500 mb-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full" style="background:${d.theme}"></span> 予測される重大災害
+                            </h4>
+                            <ul class="space-y-3">
+                                ${d.hazards.map(h => `<li class="text-sm font-bold flex items-start gap-2 text-zinc-300"><span class="mt-1 text-red-500">×</span>${h}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
+                            <h4 class="text-sm font-black text-yellow-400 mb-4 flex items-center gap-2">
+                                <span>🛡️</span> 自分の身を守る判断基準
+                            </h4>
+                            <ul class="space-y-4">
+                                ${d.bodyRules.map(r => `
+                                    <li class="text-xs font-bold flex items-start gap-3 bg-zinc-900/80 p-3 rounded-lg border-l-2" style="border-color:${d.theme}">
+                                        <span class="text-green-400">✔</span>${r}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const kyt = document.getElementById('kytContent');
+            kyt.innerHTML = `
+                <div class="animate-in">
+                    <p class="text-sm text-zinc-300 leading-relaxed font-bold mb-4">${d.kytScene}</p>
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.innerHTML='解説を確認しました'" class="w-full py-3 bg-cyan-400 text-black font-black text-xs rounded-xl shadow-lg active:translate-y-1 transition">正解を見る</button>
+                    <div class="hidden mt-4 p-4 bg-zinc-950 rounded-xl border border-cyan-400/30 text-xs leading-relaxed text-cyan-200">
+                        <p class="font-black mb-1">【現場の答え】</p>
+                        ${d.kytAns}
+                    </div>
+                </div>
+            `;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('accidentChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['挟まれ', '飛来', '切れ', '感電', 'その他'],
+                    datasets: [{
+                        data: [42, 18, 15, 12, 13],
+                        backgroundColor: ['#ef4444', '#facc15', '#fb923c', '#c084fc', '#4b5563'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false, grid: { display: false } },
+                        x: { grid: { display: false }, ticks: { color: '#71717a', font: { weight: 'bold' } } }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            switchTab('lathe', document.querySelector('.tab-btn'));
+        });
+    </script>
+</body>
+</html>
